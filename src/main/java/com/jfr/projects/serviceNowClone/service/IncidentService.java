@@ -1,11 +1,13 @@
 package com.jfr.projects.serviceNowClone.service;
 
 
+import com.jfr.projects.serviceNowClone.dto.tasks.ActivityDTO;
 import com.jfr.projects.serviceNowClone.dto.tasks.IncidentDTO;
 import com.jfr.projects.serviceNowClone.entity.tasks.ActivityEntity;
 import com.jfr.projects.serviceNowClone.entity.tasks.IncidentEntity;
 import com.jfr.projects.serviceNowClone.exception.RecordNotFoundException;
 import com.jfr.projects.serviceNowClone.repository.IncidentRepository;
+import com.jfr.projects.serviceNowClone.util.Utility;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +44,7 @@ public class IncidentService {
                 .updatedOn(dto.getUpdatedOn())
                 .urgency(dto.getUrgency())
                 .shortDescription(dto.getShortDescription())
-//                .activities(dto.getActivities())
+//               .activities(dto.getActivities())
                 .build();
     }
     private IncidentDTO toDTO(IncidentEntity entity){
@@ -102,5 +104,24 @@ public class IncidentService {
         return toDTO(incident);
     }
 
+//    Update Incident;
+    public IncidentDTO updateIncident(IncidentDTO incidentDTO, ActivityEntity activityEntity) throws Exception{
 
+        IncidentEntity existing = incidentRepository.findById(incidentDTO.getId()).orElseThrow(() -> new RecordNotFoundException("No Incident found with id: " + incidentDTO.getId()));
+        existing.setCategory(incidentDTO.getCategory());
+        existing.setImpact(incidentDTO.getImpact());
+        existing.setDescription(incidentDTO.getDescription());
+        existing.setAssignedTo(incidentDTO.getAssignedTo());
+        existing.setAssignmentGroup(incidentDTO.getAssignmentGroup());
+        existing.setContactDetail(incidentDTO.getContactDetail());
+        existing.setContactType(incidentDTO.getContactType());
+        existing.setPriority(incidentDTO.getPriority());
+        existing.setShortDescription(incidentDTO.getShortDescription());
+        existing.setStatus(incidentDTO.getStatus());
+        existing.setUrgency(incidentDTO.getUrgency());
+
+        existing.getActivities().add(activityEntity);
+
+        return toDTO(existing);
+    }
 }

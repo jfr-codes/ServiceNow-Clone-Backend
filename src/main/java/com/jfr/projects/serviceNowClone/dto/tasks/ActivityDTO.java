@@ -1,14 +1,14 @@
 package com.jfr.projects.serviceNowClone.dto.tasks;
 
 import jakarta.validation.constraints.NotEmpty;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.NonNull;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
+@Builder
+@AllArgsConstructor
 public class ActivityDTO {
 
     private Long id;
